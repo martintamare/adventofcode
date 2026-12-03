@@ -1,12 +1,11 @@
 #!/usr/bin/env python
 
-test_data = [
-]
+def load_test_data():
+    return load_data("test.txt")
 
-
-def load_data():
+def load_data(filename="input.txt"):
     data = []
-    with open('input.txt', 'r') as f:
+    with open(filename, 'r') as f:
         for r in f.readlines():
             data.append(r.strip())
     return data
@@ -19,9 +18,8 @@ def solve_part1(data):
 def solve_part2(data):
     pass
 
-
 def test_part1():
-    data = test_data
+    data = load_test_data()
     result = solve_part1(data)
     print(f'test1 is {result}')
     assert result == 25
@@ -34,7 +32,7 @@ def part1():
 
 
 def test_part2():
-    data = test_data
+    data = load_test_data()
     result = solve_part2(data)
     print(f'test2 is {result}')
     assert result == 25

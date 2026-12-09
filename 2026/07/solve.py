@@ -87,6 +87,7 @@ class Location:
         if self.type == 0:
             return int(self.raw.split(" is at ")[1].split(',')[0])
         elif self.type == 1:
+            print(f"{self.index} {self.raw=}")
             return self.relative_to.x + self.x_delta
         elif self.type == 2:
             return int((self.hashmap[self.between_source_a].x + self.hashmap[self.between_source_b].x)/2)
@@ -158,7 +159,7 @@ def test_part2():
 
 def part2():
     data = load_data()
-    result = solve(data, wanted="WTRPVS")
+    result = solve(data, wanted="GVT")
     print(f'part2 is {result}')
 
 
